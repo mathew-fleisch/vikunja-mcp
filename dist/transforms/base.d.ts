@@ -1,0 +1,178 @@
+/**
+ * Base types and interfaces for optimized response formatting system
+ * Provides the foundation for verbosity-based field selection and size optimization
+ */
+/**
+ * Verbosity levels for response formatting
+ * Each level includes progressively more fields and detail
+ */
+export declare enum Verbosity {
+    /** Only essential identification fields - IDs, titles, basic status */
+    MINIMAL = "minimal",
+    /** Core operational fields - what most users need most of the time */
+    STANDARD = "standard",
+    /** Extended fields including relationships, metadata, timestamps */
+    DETAILED = "detailed",
+    /** All available fields including debug info, raw data, complete metadata */
+    COMPLETE = "complete"
+}
+/**
+ * Field categories for systematic organization
+ * Helps determine which fields to include at each verbosity level
+ */
+export declare enum FieldCategory {
+    /** Core identification and status fields */
+    CORE = "core",
+    /** Contextual fields like descriptions, projects, labels */
+    CONTEXT = "context",
+    /** Time-related fields like due dates, reminders, scheduling */
+    SCHEDULING = "scheduling",
+    /** Metadata, statistics, and debug information */
+    METADATA = "metadata"
+}
+/**
+ * Field definition for the transformation system
+ */
+export interface FieldDefinition {
+    /** Field name in the source object */
+    fieldName: string;
+    /** Target field name in the optimized response (can be same or different) */
+    targetName?: string;
+    /** Category this field belongs to */
+    category: FieldCategory;
+    /** Minimum verbosity level required for this field to be included */
+    minVerbosity: Verbosity;
+    /** Optional transformer function for custom field processing */
+    transformer?: (value: unknown, source: Record<string, unknown>) => unknown;
+    /** Whether this field should always be included regardless of verbosity */
+    alwaysInclude?: boolean;
+    /** Whether this field contains potentially sensitive data */
+    sensitive?: boolean;
+}
+/**
+ * Transformation result with size metrics
+ */
+export interface TransformationResult<T = unknown> {
+    /** The transformed/optimized data */
+    data: T;
+    /** Size metrics for this transformation */
+    metrics: {
+        /** Original size in bytes (estimated) */
+        originalSize: number;
+        /** Optimized size in bytes (estimated) */
+        optimizedSize: number;
+        /** Size reduction percentage */
+        reductionPercentage: number;
+        /** Number of fields included */
+        fieldsIncluded: number;
+        /** Total number of fields available */
+        totalFields: number;
+        /** Field inclusion percentage */
+        fieldInclusionPercentage: number;
+    };
+    /** Transformation metadata */
+    metadata: {
+        /** Verbosity level used */
+        verbosity: Verbosity;
+        /** Categories included */
+        categoriesIncluded: FieldCategory[];
+        /** Transformation timestamp */
+        timestamp: string;
+        /** Processing time in milliseconds */
+        processingTimeMs: number;
+    };
+}
+/**
+ * Base interface for optimized responses
+ * Extends StandardResponse pattern with optimization metadata
+ */
+export interface OptimizedResponse<T = unknown> {
+    /** Standard response fields */
+    success: boolean;
+    operation: string;
+    message: string;
+    data: T;
+    metadata: {
+        /** Standard metadata */
+        timestamp: string;
+        count?: number;
+        affectedFields?: string[];
+        previousState?: Record<string, unknown>;
+        /** Optimization metadata */
+        optimization?: {
+            /** Verbosity level used for this response */
+            verbosity: Verbosity;
+            /** Size reduction metrics */
+            sizeMetrics: {
+                originalSize: number;
+                optimizedSize: number;
+                reductionPercentage: number;
+            };
+            /** Field metrics */
+            fieldMetrics: {
+                fieldsIncluded: number;
+                totalFields: number;
+                inclusionPercentage: number;
+            };
+            /** Categories included in this response */
+            categoriesIncluded: FieldCategory[];
+            /** Processing performance */
+            performance: {
+                transformationTimeMs: number;
+                totalTimeMs: number;
+            };
+        };
+        /** Additional metadata */
+        [key: string]: unknown;
+    };
+}
+/**
+ * Transformer configuration options
+ */
+export interface TransformerConfig {
+    /** Verbosity level to apply */
+    verbosity: Verbosity;
+    /** Whether to include sensitive fields */
+    includeSensitive?: boolean;
+    /** Whether to track detailed metrics */
+    trackMetrics?: boolean;
+    /** Custom field overrides (include/exclude specific fields) */
+    fieldOverrides?: {
+        include?: string[];
+        exclude?: string[];
+    };
+    /** Custom transformers for specific fields */
+    customTransformers?: Record<string, (value: unknown, source: Record<string, unknown>) => unknown>;
+}
+/**
+ * Size estimation utilities
+ */
+export declare const SizeEstimator: {
+    /**
+     * Estimate the size of a value in bytes
+     */
+    estimateSize(value: unknown): number;
+    /**
+     * Calculate size reduction percentage
+     */
+    calculateReduction(originalSize: number, optimizedSize: number): number;
+};
+/**
+ * Field categorization mapping for common Vikunja fields
+ */
+export declare const FIELD_CATEGORIES: {
+    readonly CORE_FIELDS: readonly ["id", "title", "done", "status", "success", "operation", "message"];
+    readonly CONTEXT_FIELDS: readonly ["description", "project_id", "project", "labels", "assignees", "creator", "created_by", "priority", "identifier"];
+    readonly SCHEDULING_FIELDS: readonly ["due_date", "start_date", "end_date", "reminders", "created_at", "updated_at", "completed_at", "repeat_after"];
+    readonly METADATA_FIELDS: readonly ["hex_color", "index", "kanban_position", "position", "bucket_id", "parent_task_id", "related_tasks", "attachments", "comments", "background_information", "subscription", "is_favorite"];
+};
+/**
+ * Default verbosity field mappings
+ */
+export declare const DEFAULT_VERBOSITY_FIELDS: {
+    readonly minimal: readonly ["id", "title", "done", "status", "success", "operation", "message"];
+    readonly standard: readonly ["id", "title", "done", "status", "success", "operation", "message", "description", "project_id", "project", "labels", "assignees", "creator", "created_by", "priority", "identifier"];
+    readonly detailed: readonly ["id", "title", "done", "status", "success", "operation", "message", "description", "project_id", "project", "labels", "assignees", "creator", "created_by", "priority", "identifier", "due_date", "start_date", "end_date", "reminders", "created_at", "updated_at", "completed_at", "repeat_after"];
+    readonly complete: readonly ["id", "title", "done", "status", "success", "operation", "message", "description", "project_id", "project", "labels", "assignees", "creator", "created_by", "priority", "identifier", "due_date", "start_date", "end_date", "reminders", "created_at", "updated_at", "completed_at", "repeat_after", "hex_color", "index", "kanban_position", "position", "bucket_id", "parent_task_id", "related_tasks", "attachments", "comments", "background_information", "subscription", "is_favorite"];
+};
+//# sourceMappingURL=base.d.ts.map

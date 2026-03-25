@@ -1,0 +1,1 @@
+{"version":3,"file":"storage-errors.d.ts","sourceRoot":"","sources":["../../src/utils/storage-errors.ts"],"names":[],"mappings":"AAAA;;;GAGG;AAEH,qBAAa,gBAAiB,SAAQ,KAAK;IACzC,SAAgB,IAAI,EAAE,MAAM,CAAC;gBAEjB,OAAO,EAAE,MAAM,EAAE,IAAI,GAAE,MAA6B,EAAE,KAAK,CAAC,EAAE,KAAK;CAQhF"}
