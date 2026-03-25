@@ -37,13 +37,13 @@ export function registerTeamsTool(server: McpServer, authManager: AuthManager, _
       search: z.string().optional(),
 
       // Team fields for create/update
-      id: z.union([z.string(), z.number()]).optional(),
+      id: z.string().optional(),
       name: z.string().optional(),
       description: z.string().optional(),
 
       // Member operations
       memberSubcommand: z.enum(['list', 'add', 'remove', 'update']).optional(),
-      userId: z.union([z.string(), z.number()]).optional(),
+      userId: z.string().optional(),
       admin: z.boolean().optional(),
     },
     async (args) => {
